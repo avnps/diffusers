@@ -105,10 +105,3 @@ class TestAutoencoderKLMagvitSlicingTiling(AutoencoderKLMagvitTesterConfig, Auto
     @pytest.mark.skip("Unsupported test.")
     def test_forward_with_norm_groups(self):
         super().test_forward_with_norm_groups()
-
-    @pytest.mark.skip(
-        "Unsupported test. Error: RuntimeError: Sizes of tensors must match except in dimension 0. "
-        "Expected size 9 but got size 12 for tensor number 1 in the list."
-    )
-    def test_enable_disable_slicing(self):
-        super().test_enable_disable_slicing()

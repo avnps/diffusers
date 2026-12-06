@@ -882,6 +882,7 @@ class AutoencoderKLMagvit(ModelMixin, AutoencoderMixin, ConfigMixin):
             dec.append(next_frames)
         # Concatenate all processed frames along the channel dimension
         dec = torch.cat(dec, dim=2)
+        self._clear_conv_cache()
 
         if not return_dict:
             return (dec,)
@@ -909,7 +910,6 @@ class AutoencoderKLMagvit(ModelMixin, AutoencoderMixin, ConfigMixin):
         else:
             decoded = self._decode(z).sample
 
-        self._clear_conv_cache()
         if not return_dict:
             return (decoded,)
         return DecoderOutput(sample=decoded)
